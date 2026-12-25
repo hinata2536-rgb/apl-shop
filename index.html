@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APL SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b10;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 20px;border-bottom:1px solid #252a35;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#8b78ff}
+main{max-width:900px;margin:45px auto;padding:20px}
+h1{font-size:36px}
+.sub{color:#9299aa}
+.search{
+ width:100%;padding:15px;background:#151923;
+ border:1px solid #303747;border-radius:10px;
+ color:white;margin:25px 0;
+}
+.card{
+ background:#151923;border:1px solid #303747;
+ border-radius:16px;overflow:hidden;
+ max-width:340px;
+}
+.image{
+ height:210px;background:#202638;
+ display:grid;place-items:center;
+ color:#9299aa;
+}
+.info{padding:20px}
+.price{font-size:24px;font-weight:bold;margin:15px 0}
+.tag{color:#a99aff;font-size:13px}
+button{
+ background:#7662ee;color:white;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:bold;
+}
+footer{text-align:center;color:#737b8c;padding:40px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">APL <span>SHOP</span></div>
+ <div>☰</div>
+</header>
+<main>
+ <h1>商品一覧</h1>
+ <p class="sub">ANIME PIXEL LEGENDS</p>
+ <input class="search" id="search"
+ placeholder="商品を検索..." oninput="filter()">
+ <div id="products">
+  <div class="card">
+   <div class="image">商品画像</div>
+   <div class="info">
+    <div class="tag">FEATURED ITEM</div>
+    <h2>フロストキメラ</h2>
+    <div class="price">4,680円</div>
+    <p class="sub">商品紹介ページ</p>
+    <button onclick="alert('非公式の商品紹介ページです。')">
+     詳細を見る
+    </button>
+   </div>
+  </div>
+ </div>
+</main>
+<footer>
+ APL SHOP · UNOFFICIAL FAN PAGE
+</footer>
+<script>
+function filter(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.getElementById('products').style.display=
+ 'フロストキメラ'.toLowerCase().includes(q)?'block':'none';
+}
+</script>
+</body>
+</html>
